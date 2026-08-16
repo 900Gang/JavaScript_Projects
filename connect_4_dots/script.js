@@ -3,7 +3,7 @@ player1color = 'rgb(225, 17, 17)';
 
 
 var player2 = prompt("Player one : Enter your name, and your color will be blue");
-player1color = 'rgb(5, 173, 251)';
+player2color = 'rgb(5, 173, 251)';
 
 
 var game0n = true;
@@ -99,3 +99,37 @@ function diagoncalWinCheck(){
 
 
 
+var currentPlayer = 1;
+var currentName= player1;
+var currentColor = player1color;
+
+$('h3').text(player1+"it is your turn to pick an circle!!")
+
+
+$('.board button').on('click',function(){
+    var col = $(this).closest('td').index();
+
+    var bottomAvail = bottomColor(col);
+
+    changeColor(bottomAvail,col,currentColor);
+
+
+    if (horizontalWinCheck() || verticalWinCheck() || diagoncalWinCheck()){
+        $('h1').text(currentName+"You have Won")
+        $('h3').fadeOut('fast');
+        $('p').fadeOut('fast');
+    }
+
+    currentPlayer = currentPlayer * -1;
+
+    if (currentPlayer === 1){
+        currentName = player1;
+        $('h3').text(currentName+"it is your turn.");
+        currentColor = player1color
+
+    }else{
+        currentName = player2;
+        $('h3').text(currentName+"it is your turn.");
+        currentColor = player2color;
+    }
+})
